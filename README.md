@@ -15,4 +15,12 @@ A first experiment (December 23, 2026) on 480 recordings across 40 ragas, with t
 
 The aim is to raise the short-clip rows. The code that reproduces this table arrives in steps 1 to 8 of [PLAN.md](PLAN.md).
 
+## Run it
+
+```
+pip install -e ".[dev]"
+pytest
+ragarec-download    # about 400 MB, saved in data/raw
+```
+
 Data: [CompMusic Indian Art Music Raga Recognition Dataset (features)](https://zenodo.org/records/7278506), CC BY 4.0. The data is not stored in this repository.

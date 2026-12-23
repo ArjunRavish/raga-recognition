@@ -4,7 +4,7 @@ Built in small steps, one at a time.
 
 ## Steps
 - [x] Dec 23: baseline experiment (85% on full recordings, 49% on 30-second clips, unseen artists and songs)
-- [ ] 1. Repo skeleton: README, package layout, config, dataset download module, first test
+- [x] 1. Repo skeleton: README, package layout, config, dataset download module, first test
 - [ ] 2. Load pitch and tonic, convert to position within the octave, tests
 - [ ] 3. Data quality checks and a one-page report on the 480 recordings
 - [ ] 4. Melody map features, saved as versioned tables
@@ -33,3 +33,4 @@ Built in small steps, one at a time.
 - [ ] 27. Final write-up, demo script, resume bullets from measured results only
 
 ## Log
+- 2026-12-23, step 1: package layout, configuration and a downloader that fetches only the needed files. Choice: Hindustani files are skipped because the project covers Carnatic music.
