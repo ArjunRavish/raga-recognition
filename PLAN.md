@@ -1,0 +1,35 @@
+# Raga project: build plan and log
+
+Built in small steps, one at a time.
+
+## Steps
+- [x] Dec 23: baseline experiment (85% on full recordings, 49% on 30-second clips, unseen artists and songs)
+- [ ] 1. Repo skeleton: README, package layout, config, dataset download module, first test
+- [ ] 2. Load pitch and tonic, convert to position within the octave, tests
+- [ ] 3. Data quality checks and a one-page report on the 480 recordings
+- [ ] 4. Melody map features, saved as versioned tables
+- [ ] 5. Song matching table, with a list to check by ear
+- [ ] 6. Unseen artist and song splits, with tests that fail on leakage
+- [ ] 7. Baseline model; one command reproduces the Dec 23 table
+- [ ] 8. Short-clip evaluation at 15, 30, 60, 120 and 300 seconds
+- [ ] 9. Confidence intervals that resample whole artists
+- [ ] 10. Train the baseline on clips instead of full recordings; compare
+- [ ] 11. Which ragas get confused, and whether the mistakes make musical sense
+- [ ] 12. Automated tests and one-command pipeline run
+- [ ] 13. Results chart and README write-up of findings so far
+- [ ] 14. PyTorch data loader for short pitch sequences
+- [ ] 15. Small sequence model, trained on CPU-sized data; compare with baseline
+- [ ] 16. Ablations: which inputs and clip lengths matter
+- [ ] 17. Confidence calibration and the "not sure" option
+- [ ] 18. Pitch extraction from raw audio
+- [ ] 19. Tonic estimation from raw audio
+- [ ] 20. Measure the loss from live audio against prepared pitch files
+- [ ] 21. API that takes a clip and returns the top three ragas or "not sure"
+- [ ] 22. Web page to record or upload a clip
+- [ ] 23. Docker image, API tests, deployment instructions
+- [ ] 24. Request logging, speed measurement, load test
+- [ ] 25. Pretrained audio model comparison (skip if too slow without a GPU)
+- [ ] 26. Field test kit: consent text, recording instructions, scoring script
+- [ ] 27. Final write-up, demo script, resume bullets from measured results only
+
+## Log
