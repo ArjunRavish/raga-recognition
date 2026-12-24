@@ -26,10 +26,16 @@ def server():
     blob = buffer.getvalue()
 
     class Handler(BaseHTTPRequestHandler):
-        requests = 0
+        refusals = 0  # how many upcoming requests to refuse with 429
 
         def do_GET(self):
-            Handler.requests += 1
+            if Handler.refusals:
+                Handler.refusals -= 1
+                self.send_response(429)
+                self.send_header("Retry-After", "0")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
             first, last = map(int, re.findall(r"\d+", self.headers["Range"]))
             body = blob[first : last + 1]
             self.send_response(206)
@@ -68,7 +74,7 @@ def test_download_saves_only_needed_files(server, tmp_path):
 
 
 def test_second_download_reuses_saved_files(server, tmp_path):
-    url, _, handler = server
+    url, _, _ = server
     paths = download(url, tmp_path)
     before = [p.stat().st_mtime_ns for p in paths]
     download(url, tmp_path)
@@ -78,3 +84,17 @@ def test_second_download_reuses_saved_files(server, tmp_path):
 def test_unsafe_archive_paths_are_refused(tmp_path):
     with pytest.raises(ValueError):
         target_path("RagaDataset/../../evil.txt", tmp_path)
+
+
+def test_download_waits_out_rate_limits(server, tmp_path):
+    url, _, handler = server
+    handler.refusals = 3
+    assert len(download(url, tmp_path, workers=2)) == 3
+    assert handler.refusals == 0
+
+
+def test_range_file_gives_up_eventually(server):
+    url, _, handler = server
+    handler.refusals = 100
+    with pytest.raises(OSError):
+        HttpRangeFile(url, retries=2)
