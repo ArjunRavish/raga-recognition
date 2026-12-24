@@ -7,7 +7,7 @@ name = "ragarec"
 version = "0.1.0"
 description = "Recognize Carnatic ragas from short recordings"
 requires-python = ">=3.10"
-dependencies = ["requests>=2.31"]
+dependencies = ["numpy>=1.26", "requests>=2.31"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
