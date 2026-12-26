@@ -6,7 +6,7 @@ Built in small steps, one at a time.
 - [x] Dec 23: baseline experiment (85% on full recordings, 49% on 30-second clips, unseen artists and songs)
 - [x] 1. Repo skeleton: README, package layout, config, dataset download module, first test
 - [x] 2. Load pitch and tonic, convert to position within the octave, tests
-- [ ] 3. Data quality checks and a one-page report on the 480 recordings
+- [x] 3. Data quality checks and a one-page report on the 480 recordings
 - [ ] 4. Melody map features, saved as versioned tables
 - [ ] 5. Song matching table, with a list to check by ear
 - [ ] 6. Unseen artist and song splits, with tests that fail on leakage
@@ -36,3 +36,4 @@ Built in small steps, one at a time.
 - 2026-12-23, step 1: package layout, configuration and a downloader that fetches only the needed files. Choice: Hindustani files are skipped because the project covers Carnatic music.
 - 2026-12-24, step 2: loader that turns pitch in Hz into a position within the octave above each singer's tonic. Checked on all 480 recordings: 40 ragas, 64 artists, 124.0 hours, 100.4 million readings at a steady 4.4 ms, 74% voiced on average (61% to 86%). Choice: octaves are folded together, and silence is kept as a gap instead of being filled in.
 - 2026-12-24, fix to step 1: the first full download failed at 317 of 480 pitch files because the server limits request rates. The downloader now waits as long as the server asks, and the rerun picked up where it stopped and finished.
+- 2026-12-25, step 3: data quality checks and [report](reports/data_quality.md). No errors: 12 recordings per raga, evenly spaced readings, no duplicates. One warning: "Naada Bindu Kalaadi" by M. S. Subbulakshmi matches its raga far better when moved up 490 cents, so the singer's Sa seems to sit about a fourth below the listed tonic. Choice: it stays in the dataset, because dropping hard cases would flatter the results.

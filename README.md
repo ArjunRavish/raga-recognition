@@ -21,6 +21,9 @@ The aim is to raise the short-clip rows. The code that reproduces this table arr
 pip install -e ".[dev]"
 pytest
 ragarec-download    # about 400 MB, saved in data/raw
+ragarec-quality     # checks the data and writes a report
 ```
+
+The latest check found no errors: see the [data quality report](reports/data_quality.md).
 
 Data: [CompMusic Indian Art Music Raga Recognition Dataset (features)](https://zenodo.org/records/7278506), CC BY 4.0. The data is not stored in this repository.
