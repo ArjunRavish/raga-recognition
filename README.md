@@ -22,6 +22,7 @@ pip install -e ".[dev]"
 pytest
 ragarec-download    # about 400 MB, saved in data/raw
 ragarec-quality     # checks the data and writes a report
+ragarec-features    # builds one melody map per recording
 ```
 
 The latest check found no errors: see the [data quality report](reports/data_quality.md).
