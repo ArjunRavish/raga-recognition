@@ -8,7 +8,7 @@ Built in small steps, one at a time.
 - [x] 2. Load pitch and tonic, convert to position within the octave, tests
 - [x] 3. Data quality checks and a one-page report on the 480 recordings
 - [x] 4. Melody map features, saved as versioned tables
-- [ ] 5. Song matching table, with a list to check by ear
+- [x] 5. Song matching table, with a list to check by ear
 - [ ] 6. Unseen artist and song splits, with tests that fail on leakage
 - [ ] 7. Baseline model; one command reproduces the Dec 23 table
 - [ ] 8. Short-clip evaluation at 15, 30, 60, 120 and 300 seconds
@@ -38,3 +38,4 @@ Built in small steps, one at a time.
 - 2026-12-24, fix to step 1: the first full download failed at 317 of 480 pitch files because the server limits request rates. The downloader now waits as long as the server asks, and the rerun picked up where it stopped and finished.
 - 2026-12-25, step 3: data quality checks and [report](reports/data_quality.md). No errors: 12 recordings per raga, evenly spaced readings, no duplicates. One warning: "Naada Bindu Kalaadi" by M. S. Subbulakshmi matches its raga far better when moved up 490 cents, so the singer's Sa seems to sit about a fourth below the listed tonic. Choice: it stays in the dataset, because dropping hard cases would flatter the results.
 - 2026-12-26, step 4: one melody map per recording, saved as a Parquet table (6.9 MB, down from about 100 million pitch readings). The file name carries an id made from the settings, so results from different settings can't be mixed up. Checked against the December 23 experiment: the same nearest-average model still scores 86.9% when one recording is held out. Choice: 60 positions per octave (20 cents each) and a 0.3 second delay, the settings already used in that experiment.
+- 2026-12-27, step 5: song matching within each raga, with [every match listed](reports/song_matches.md) and a file for corrections. The 480 recordings cover 363 songs, and 204 recordings have another version of the same song. Identical titles alone would find 88 of those. This is stricter than the December 23 experiment, which found 161. Choice: doubtful pairs count as matches, because a wrong match only costs a little training data while a missed one lets a test song leak into training. Matches come from titles and have not been checked by ear.
