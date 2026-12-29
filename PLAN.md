@@ -9,7 +9,7 @@ Built in small steps, one at a time.
 - [x] 3. Data quality checks and a one-page report on the 480 recordings
 - [x] 4. Melody map features, saved as versioned tables
 - [x] 5. Song matching table, with a list to check by ear
-- [ ] 6. Unseen artist and song splits, with tests that fail on leakage
+- [x] 6. Unseen artist and song splits, with tests that fail on leakage
 - [ ] 7. Baseline model; one command reproduces the Dec 23 table
 - [ ] 8. Short-clip evaluation at 15, 30, 60, 120 and 300 seconds
 - [ ] 9. Confidence intervals that resample whole artists
@@ -39,3 +39,4 @@ Built in small steps, one at a time.
 - 2026-12-25, step 3: data quality checks and [report](reports/data_quality.md). No errors: 12 recordings per raga, evenly spaced readings, no duplicates. One warning: "Naada Bindu Kalaadi" by M. S. Subbulakshmi matches its raga far better when moved up 490 cents, so the singer's Sa seems to sit about a fourth below the listed tonic. Choice: it stays in the dataset, because dropping hard cases would flatter the results.
 - 2026-12-26, step 4: one melody map per recording, saved as a Parquet table (6.9 MB, down from about 100 million pitch readings). The file name carries an id made from the settings, so results from different settings can't be mixed up. Checked against the December 23 experiment: the same nearest-average model still scores 86.9% when one recording is held out. Choice: 60 positions per octave (20 cents each) and a 0.3 second delay, the settings already used in that experiment.
 - 2026-12-27, step 5: song matching within each raga, with [every match listed](reports/song_matches.md) and a file for corrections. The 480 recordings cover 363 songs, and 204 recordings have another version of the same song. Identical titles alone would find 88 of those. This is stricter than the December 23 experiment, which found 161. Choice: doubtful pairs count as matches, because a wrong match only costs a little training data while a missed one lets a test song leak into training. Matches come from titles and have not been checked by ear.
+- 2026-12-28, step 6: splits that keep test artists and songs out of training, with tests that fail if anything leaks. Fast models are tested one recording at a time; slower ones use [eight artist folds](labels/folds.csv) with 58 to 68 test recordings each, 375 to 398 for training and at least 5 per raga. Found on the way: the dataset spells one singer, Tanjore S. Kalyanaraman, two ways, so there are 63 artists, not 64. Choice: eight folds instead of five, because five left one raga with only 3 training recordings.

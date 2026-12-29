@@ -1,6 +1,6 @@
 # Data quality report
 
-480 recordings, 40 ragas, 64 artists, 124.0 hours. 0 errors, 1 warning.
+480 recordings, 40 ragas, 63 artists, 124.0 hours. 0 errors, 1 warning.
 
 | Measure | Lowest | Median | Highest | Unit |
 | --- | --- | --- | --- | --- |

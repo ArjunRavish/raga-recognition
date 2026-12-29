@@ -14,7 +14,9 @@ from pathlib import Path
 import numpy as np
 
 from ragarec.config import EXPECTED_RECORDINGS, RAW_DIR
-from ragarec.recordings import list_recordings, load_pitch, load_tonic, octave_position
+from ragarec.recordings import (
+    artist_id, list_recordings, load_pitch, load_tonic, octave_position,
+)
 
 RECORDINGS_PER_RAGA = 12
 MIN_MINUTES = 1.0
@@ -150,7 +152,7 @@ def write_report(recordings, measurements, errors, warnings):
     return "\n".join([
         "# Data quality report", "",
         f"{len(recordings)} recordings, {len({r.raga for r in recordings})} ragas, "
-        f"{len({r.artist for r in recordings})} artists, {minutes.sum() / 60:.1f} hours. "
+        f"{len({artist_id(r.artist) for r in recordings})} artists, {minutes.sum() / 60:.1f} hours. "
         f"{summarize(errors, warnings)}.", "",
         "| Measure | Lowest | Median | Highest | Unit |",
         "| --- | --- | --- | --- | --- |",

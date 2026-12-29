@@ -1,11 +1,17 @@
 """List the recordings and load each one as positions within the octave."""
 
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 
 from ragarec.config import RAW_DIR
+
+
+def artist_id(name):
+    """One id per singer. The dataset spells Tanjore_S_Kalyanaraman two ways."""
+    return re.sub("_+", "_", name).lower()
 
 
 @dataclass(frozen=True)

@@ -17,6 +17,7 @@ ragarec-download = "ragarec.download:main"
 ragarec-quality = "ragarec.quality:main"
 ragarec-features = "ragarec.features:main"
 ragarec-songs = "ragarec.songs:main"
+ragarec-splits = "ragarec.splits:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

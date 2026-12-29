@@ -24,6 +24,7 @@ ragarec-download    # about 400 MB, saved in data/raw
 ragarec-quality     # checks the data and writes a report
 ragarec-features    # builds one melody map per recording
 ragarec-songs       # groups versions of the same song
+ragarec-splits      # keeps test artists and songs out of training
 ```
 
 The latest check found no errors: see the [data quality report](reports/data_quality.md).
