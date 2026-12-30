@@ -1,8 +1,23 @@
 # Raga recognition from short recordings
 
-Goal: name the raga in a short Carnatic recording, and say "not sure" when the evidence is weak.
+A raga is the melodic framework behind a piece of Indian classical music: which notes it uses and how the melody moves between them. Two ragas can share the same notes and still sound different. Trained listeners can often name one within a few phrases.
 
-A first experiment (December 23, 2026) on 480 recordings across 40 ragas, with the test artist and song removed from training:
+This project does that for Carnatic (South Indian) music. The goal is to name the raga in a short clip and say "not sure" when the evidence is weak. It is in progress; [PLAN.md](PLAN.md) has the steps and a dated log.
+
+## Results so far
+
+The baseline model names the right raga out of 40 for 84.8% of full recordings, with the test artist and song hidden from training. Guessing would be right 2.5% of the time.
+
+| Hidden from training | Correct raga | Correct raga in top three |
+| --- | --- | --- |
+| The recording only | 86.9% | 96.0% |
+| Everything by the same artist | 86.2% | 96.2% |
+| Every version of the same song | 85.6% | 95.6% |
+| Both artist and song | 84.8% | 95.6% |
+
+`ragarec-baseline` reproduces this table and writes the [report](reports/baseline.md).
+
+Short clips are much harder, and improving them is the point of the project. A first experiment on December 23, 2026, also with the test artist and song hidden, gave:
 
 | Clip length | Correct raga | Correct raga in top three |
 | --- | --- | --- |
@@ -11,9 +26,15 @@ A first experiment (December 23, 2026) on 480 recordings across 40 ragas, with t
 | 1 minute | 62% | 82% |
 | 2 minutes | 71% | 88% |
 | 5 minutes | 82% | 94% |
-| Full recording | 85% | not measured |
 
-The aim is to raise the short-clip rows. The code that reproduces this table arrives in steps 1 to 8 of [PLAN.md](PLAN.md).
+The code for this second table is the next step and is not in the repository yet.
+
+## How it works
+
+1. **Pitch:** the dataset gives the melody's pitch every 4.4 milliseconds and each performer's tonic, the home note. Pitch becomes a position within the octave above that tonic, so high and low voices can be compared.
+2. **Melody map:** a 60 by 60 grid counts where the melody is now against where it was 0.3 seconds earlier. This captures movement as well as notes. The idea comes from the time-delayed melody surfaces of Gulati et al. (ISMIR 2016).
+3. **Baseline model:** the maps for each raga are averaged, and a new recording gets the raga with the most similar average.
+4. **Fair tests:** versions of a song are matched across spellings, and the program stops if a test artist or song reaches training.
 
 ## Run it
 
@@ -25,8 +46,11 @@ ragarec-quality     # checks the data and writes a report
 ragarec-features    # builds one melody map per recording
 ragarec-songs       # groups versions of the same song
 ragarec-splits      # keeps test artists and songs out of training
+ragarec-baseline    # tests the baseline model and writes the results
 ```
 
-The latest check found no errors: see the [data quality report](reports/data_quality.md).
+## Data
 
-Data: [CompMusic Indian Art Music Raga Recognition Dataset (features)](https://zenodo.org/records/7278506), CC BY 4.0. The data is not stored in this repository.
+[CompMusic Indian Art Music Raga Recognition Dataset (features)](https://zenodo.org/records/7278506), CC BY 4.0: 480 Carnatic recordings, 12 for each of 40 ragas, 124 hours by 63 artists. The data is not stored in this repository. The latest check found no errors and one warning: see the [data quality report](reports/data_quality.md).
+
+Known limits: the pitch was already extracted by the dataset's authors, so live audio is untested, and song matches come from titles and have not been checked by ear.
