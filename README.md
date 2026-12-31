@@ -17,17 +17,17 @@ The baseline model names the right raga out of 40 for 84.8% of full recordings, 
 
 `ragarec-baseline` reproduces this table and writes the [report](reports/baseline.md).
 
-Short clips are much harder, and improving them is the point of the project. A first experiment on December 23, 2026, also with the test artist and song hidden, gave:
+Short clips are much harder, and improving them is the point of the project. With the test artist and song hidden:
 
 | Clip length | Correct raga | Correct raga in top three |
 | --- | --- | --- |
-| 15 seconds | 38% | 62% |
-| 30 seconds | 49% | 73% |
-| 1 minute | 62% | 82% |
-| 2 minutes | 71% | 88% |
-| 5 minutes | 82% | 94% |
+| 15 seconds | 38.8% | 62.6% |
+| 30 seconds | 49.3% | 73.6% |
+| 1 minute | 60.5% | 81.6% |
+| 2 minutes | 71.6% | 87.7% |
+| 5 minutes | 81.4% | 93.1% |
 
-The code for this second table is the next step and is not in the repository yet.
+`ragarec-clips` reproduces this one from 20 random clips per recording and length: see the [report](reports/short_clips.md).
 
 ## How it works
 
@@ -46,7 +46,8 @@ ragarec-quality     # checks the data and writes a report
 ragarec-features    # builds one melody map per recording
 ragarec-songs       # groups versions of the same song
 ragarec-splits      # keeps test artists and songs out of training
-ragarec-baseline    # tests the baseline model and writes the results
+ragarec-baseline    # tests the baseline on full recordings
+ragarec-clips       # tests it on clips of 15 seconds to 5 minutes
 ```
 
 ## Data
