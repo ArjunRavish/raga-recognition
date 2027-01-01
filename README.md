@@ -8,26 +8,28 @@ This project does that for Carnatic (South Indian) music. The goal is to name th
 
 The baseline model names the right raga out of 40 for 84.8% of full recordings, with the test artist and song hidden from training. Guessing would be right 2.5% of the time.
 
-| Hidden from training | Correct raga | Correct raga in top three |
-| --- | --- | --- |
-| The recording only | 86.9% | 96.0% |
-| Everything by the same artist | 86.2% | 96.2% |
-| Every version of the same song | 85.6% | 95.6% |
-| Both artist and song | 84.8% | 95.6% |
+| Hidden from training | Correct raga | 95% range | Correct raga in top three |
+| --- | --- | --- | --- |
+| The recording only | 86.9% | 82.7 to 90.3 | 96.0% |
+| Everything by the same artist | 86.2% | 82.3 to 89.5 | 96.2% |
+| Every version of the same song | 85.6% | 81.4 to 89.1 | 95.6% |
+| Both artist and song | 84.8% | 81.0 to 88.1 | 95.6% |
 
 `ragarec-baseline` reproduces this table and writes the [report](reports/baseline.md).
 
 Short clips are much harder, and improving them is the point of the project. With the test artist and song hidden:
 
-| Clip length | Correct raga | Correct raga in top three |
-| --- | --- | --- |
-| 15 seconds | 38.8% | 62.6% |
-| 30 seconds | 49.3% | 73.6% |
-| 1 minute | 60.5% | 81.6% |
-| 2 minutes | 71.6% | 87.7% |
-| 5 minutes | 81.4% | 93.1% |
+| Clip length | Correct raga | 95% range | Correct raga in top three |
+| --- | --- | --- | --- |
+| 15 seconds | 38.8% | 36.4 to 41.0 | 62.6% |
+| 30 seconds | 49.3% | 46.4 to 51.9 | 73.6% |
+| 1 minute | 60.5% | 57.5 to 63.3 | 81.6% |
+| 2 minutes | 71.6% | 68.5 to 74.7 | 87.7% |
+| 5 minutes | 81.4% | 78.2 to 84.6 | 93.1% |
 
 `ragarec-clips` reproduces this one from 20 random clips per recording and length: see the [report](reports/short_clips.md).
+
+The ranges show how far a score could move with other artists. They come from resampling the 63 artists as whole groups, because recordings by one artist tend to succeed or fail together.
 
 ## How it works
 

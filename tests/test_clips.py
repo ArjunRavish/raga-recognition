@@ -59,5 +59,9 @@ def test_the_source_recording_may_not_be_in_training():
 
 def test_summary_counts_clips_and_recordings():
     scores = [ClipScore(0, 15, 1), ClipScore(0, 15, 3), ClipScore(1, 15, 4), ClipScore(1, 30, 1)]
-    assert summarize(scores, (15, 30, 60)) == [
-        (15, 3, 2, pytest.approx(1 / 3), pytest.approx(2 / 3)), (30, 1, 1, 1.0, 1.0)]
+    scores.append(ClipScore(0, 30, 1))
+    rows = summarize(scores, ["a", "b"], (15, 30, 60))
+    assert [row[:3] for row in rows] == [(15, 3, 2), (30, 2, 2)]
+    assert rows[0][3] == pytest.approx(1 / 3)
+    assert rows[0][5] == pytest.approx(2 / 3)
+    assert rows[1][4] == (1, 1)
