@@ -29,6 +29,8 @@ Short clips are much harder, and improving them is the point of the project. Wit
 
 `ragarec-clips` reproduces this one from 20 random clips per recording and length: see the [report](reports/short_clips.md).
 
+Training the same model on clips instead of full recordings did not help: 30-second clips fell by 2.8 points (95% range 2.3 to 3.4). The [comparison](reports/clip_training.md) covers every length.
+
 The ranges show how far a score could move with other artists. They come from resampling the 63 artists as whole groups, because recordings by one artist tend to succeed or fail together.
 
 ## How it works
@@ -50,6 +52,7 @@ ragarec-songs       # groups versions of the same song
 ragarec-splits      # keeps test artists and songs out of training
 ragarec-baseline    # tests the baseline on full recordings
 ragarec-clips       # tests it on clips of 15 seconds to 5 minutes
+ragarec-clip-training    # compares training on clips with full recordings
 ```
 
 ## Data

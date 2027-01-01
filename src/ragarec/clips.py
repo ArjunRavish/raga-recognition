@@ -60,7 +60,7 @@ def clip_maps(recording, settings=MapSettings(), lengths=LENGTHS):
         size = round(seconds / step)
         for start in clip_starts(position, size, recording_rng(recording.key, seconds)):
             clip = position[start : start + size]
-            found.append((seconds, melody_map(clip, step, settings).ravel()))
+            found.append((seconds, melody_map(clip, step, settings).astype(np.float32).ravel()))
     return found
 
 
@@ -125,32 +125,35 @@ def write_report(rows, recordings, ragas):
     ])
 
 
+def load_clip_test(raw_dir=RAW_DIR, features_dir=FEATURES_DIR):
+    """Everything a clip test needs: (clips, maps, ragas, allowed, artists), one per recording."""
+    settings = MapSettings()
+    labels, maps = load_features(settings, features_dir)
+    keys, ragas = labels["key"].to_pylist(), labels["raga"].to_pylist()
+    recordings = list_recordings(raw_dir)
+    if [r.key for r in recordings] != keys:
+        raise SystemExit("The recordings and the melody maps differ. Run ragarec-features again.")
+    artists = [artist_id(r.artist) for r in recordings]
+    song_of = read_column(GROUPS_PATH, "song")
+    allowed = leave_one_out(artists, [song_of[key] for key in keys], "unseen artist and song")
+    context = multiprocessing.get_context("spawn")
+    with ProcessPoolExecutor(mp_context=context) as pool:
+        clips = list(pool.map(partial(clip_maps, settings=settings), recordings, chunksize=8))
+    return clips, maps, ragas, allowed, artists
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--raw", type=Path, default=RAW_DIR)
     parser.add_argument("--features", type=Path, default=FEATURES_DIR)
     args = parser.parse_args()
-    settings = MapSettings()
-    labels, maps = load_features(settings, args.features)
-    keys, ragas = labels["key"].to_pylist(), labels["raga"].to_pylist()
-    recordings = list_recordings(args.raw)
-    if [r.key for r in recordings] != keys:
-        raise SystemExit("The recordings and the melody maps differ. Run ragarec-features again.")
-
-    artists = [artist_id(r.artist) for r in recordings]
-    song_of = read_column(GROUPS_PATH, "song")
-    songs = [song_of[key] for key in keys]
-    allowed = leave_one_out(artists, songs, "unseen artist and song")
-
-    context = multiprocessing.get_context("spawn")
-    with ProcessPoolExecutor(mp_context=context) as pool:
-        clips = list(pool.map(partial(clip_maps, settings=settings), recordings, chunksize=8))
+    clips, maps, ragas, allowed, artists = load_clip_test(args.raw, args.features)
     rows = summarize(score_clips(clips, maps, ragas, allowed), artists)
     for seconds, count, used, one, span, three in rows:
         print(f"{seconds:>3} s: {one:.1%} correct ({as_range(span)}), {three:.1%} in the top three "
               f"({count} clips, {used} recordings)")
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    REPORT_PATH.write_text(write_report(rows, len(keys), len(set(ragas))), encoding="utf-8")
+    REPORT_PATH.write_text(write_report(rows, len(ragas), len(set(ragas))), encoding="utf-8")
     print(f"Report: {REPORT_PATH}")
 
 

@@ -20,6 +20,7 @@ ragarec-songs = "ragarec.songs:main"
 ragarec-splits = "ragarec.splits:main"
 ragarec-baseline = "ragarec.baseline:main"
 ragarec-clips = "ragarec.clips:main"
+ragarec-clip-training = "ragarec.clip_training:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
